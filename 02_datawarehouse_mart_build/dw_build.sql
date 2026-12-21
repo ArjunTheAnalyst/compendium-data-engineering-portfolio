@@ -1,0 +1,7 @@
+-- duckdb dw_marts.duckdb ".read dw_build.sql"
+
+-- 01_create_star_schema_files
+.read 01_create_tables_dw.sql
+
+-- 02_load_data_into_star_schema_files
+.read 02_load_schema_dw.sql

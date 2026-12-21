@@ -15,3 +15,9 @@ git commit -m "add EDA queries"
 git remote add origin https://github.com/ArjunTheAnalyst/compendium-data-engineering-portfolio.git
 
 git push -u origin main
+```
+
+## Dependency Order (Creation, Deletion, Insertion)
+- **Creation:** Parent → Child
+- **Deletion:** Child → Parent
+- **Insertion:** Parent → Child
