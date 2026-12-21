@@ -1,0 +1,4 @@
+# duckdb files
+*.duckdb
+*.db
+*.wal
