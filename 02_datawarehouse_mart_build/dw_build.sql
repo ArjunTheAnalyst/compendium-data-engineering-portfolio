@@ -8,3 +8,6 @@
 
 -- 03_create_flat_mart
 .read 03_create_flat_mart.sql
+
+-- 04_create_skills_mart
+.read 04_create_skills_mart.sql
