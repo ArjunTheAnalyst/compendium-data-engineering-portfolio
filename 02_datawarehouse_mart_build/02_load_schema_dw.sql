@@ -126,7 +126,7 @@ FROM skills_job_dim;
 
 -- referential integrity checks across warehouse tables
 SELECT
-    'job_postings_fact' AS table_name,
+    'referential integrity check between `job_postings_fact` and `company_dim`' AS info_message,
     COUNT(*) AS orphaned_records_count
 FROM 
     job_postings_fact
@@ -136,7 +136,7 @@ WHERE
 UNION ALL
 
 SELECT
-    'skills_job_dim' AS table_name,
+    'referential integrity check between `skill_job_dim` and `job_postings_fact`' AS info_message,
     COUNT(*) AS orphaned_records_count
 FROM 
     skills_job_dim
@@ -146,12 +146,12 @@ WHERE
 UNION ALL
 
 SELECT
-    'skills_job_dim' AS table_name,
+    'referential integrity check between `skill_job_dim` and `skills_dim`' AS info_message,
     COUNT(*) AS orphaned_records_count
 FROM 
     skills_job_dim
 WHERE 
-    skill_id NOT IN (SELECT skill_id FROM job_postings_fact);
+    skill_id NOT IN (SELECT skill_id FROM skills_dim);
 
 
 -- sample data

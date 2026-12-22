@@ -5,3 +5,6 @@
 
 -- 02_load_data_into_star_schema_files
 .read 02_load_schema_dw.sql
+
+-- 03_create_flat_mart
+.read 03_create_flat_mart.sql
