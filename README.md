@@ -50,6 +50,5 @@ git push origin -d branch_name     # remote
 ### Reset / clean up
 ```
 git reset HEAD~1                   # undo last commit
-
 rm -rf .git                        # remove local git history entirely
 ```
