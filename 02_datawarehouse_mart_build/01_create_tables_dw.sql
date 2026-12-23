@@ -10,10 +10,7 @@ DROP TABLE IF EXISTS skills_dim;
 -- company_dim
 CREATE TABLE company_dim (
     company_id      INTEGER     PRIMARY KEY,
-    name            VARCHAR,
-    link            VARCHAR,
-    link_google     VARCHAR,
-    thumbnail       VARCHAR
+    company_name    VARCHAR
 );
 
 
@@ -21,7 +18,7 @@ CREATE TABLE company_dim (
 CREATE TABLE skills_dim (
     skill_id        INTEGER     PRIMARY KEY,
     skills          VARCHAR,
-    type            VARCHAR
+    skill_type      VARCHAR
 );
 
 

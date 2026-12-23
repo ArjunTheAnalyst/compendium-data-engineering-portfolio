@@ -5,18 +5,12 @@ SELECT '=== loading company_dim ===' AS info_message;
 
 INSERT INTO company_dim (
     company_id,
-    name,
-    link,
-    link_google,
-    thumbnail
+    company_name
 )
 
 SELECT
     company_id,
-    name,
-    link,
-    link_google,
-    thumbnail
+    name
 FROM
     read_csv('https://storage.googleapis.com/sql_de/company_dim.csv', AUTO_DETECT = TRUE, HEADER = TRUE);
 
@@ -27,7 +21,7 @@ SELECT '=== loading skills_dim ===' AS info_message;
 INSERT INTO skills_dim (
     skill_id,
     skills,
-    type
+    skill_type
 )
 
 SELECT

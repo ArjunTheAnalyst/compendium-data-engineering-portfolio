@@ -11,3 +11,6 @@
 
 -- 04_create_skills_mart
 .read 04_create_skills_mart.sql
+
+-- 05_create_company_mart
+.read 05_create_company_mart.sql
