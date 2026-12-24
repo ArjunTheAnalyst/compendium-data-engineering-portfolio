@@ -8,7 +8,7 @@ CREATE SCHEMA skills_mart;
 CREATE TABLE skills_mart.dim_skills (
     skill_id        INTEGER         PRIMARY KEY,
     skills          VARCHAR,
-    type            VARCHAR
+    skill_type      VARCHAR
 );
 
 SELECT '=== loading dim_skills ===' AS info_message;
@@ -16,13 +16,13 @@ SELECT '=== loading dim_skills ===' AS info_message;
 INSERT INTO skills_mart.dim_skills (
     skill_id,
     skills,
-    type
+    skill_type
 )
 
 SELECT
     skill_id,
     skills,
-    type
+    skill_type
 FROM
     skills_dim;
 

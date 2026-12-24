@@ -65,9 +65,9 @@ SELECT
     jpf.salary_year_avg,
     jpf.salary_hour_avg,
     jpf.company_id,
-    cd.name AS company_name,
+    cd.company_name,
     -- one row per job posting with all the skills aggregated in an array
-    ARRAY_AGG(STRUCT_PACK(type:= sd.type, name:= sd.skills)) AS skills_list
+    ARRAY_AGG(STRUCT_PACK(type:= sd.skill_type, name:= sd.skills)) AS skills_list
 FROM
     job_postings_fact AS jpf
 LEFT JOIN
