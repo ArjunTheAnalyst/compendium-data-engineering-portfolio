@@ -290,3 +290,193 @@ GROUP BY
     job_country
 ORDER BY
     month_start_date;
+
+
+-- verify row counts across tables
+SELECT
+    'dim_job_title_short' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.dim_job_title_short
+    
+UNION ALL
+
+SELECT
+    'dim_job_title' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.dim_job_title
+
+UNION ALL
+
+SELECT
+    'dim_company' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.dim_company
+    
+UNION ALL
+
+SELECT
+    'dim_location' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.dim_location
+    
+UNION ALL
+
+SELECT
+    'dim_date_month' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.dim_date_month
+    
+UNION ALL
+
+SELECT
+    'bridge_job_title' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.bridge_job_title
+    
+UNION ALL
+
+SELECT
+    'bridge_company_location' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.bridge_company_location
+    
+UNION ALL
+
+SELECT
+    'fact_company_hiring_monthly' AS table_name,
+    COUNT(*) AS records_count
+FROM
+    company_mart.fact_company_hiring_monthly;
+
+
+-- referential integrity checks across tables
+SELECT
+    'referential integrity check between `bridge_job_title` and `dim_job_title_short`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.bridge_job_title
+WHERE
+    job_title_short_id NOT IN (SELECT job_title_short_id FROM company_mart.dim_job_title_short)
+
+UNION ALL
+
+SELECT
+    'referential integrity check between `bridge_job_title` and `dim_job_title`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.bridge_job_title
+WHERE
+    job_title_id NOT IN (SELECT job_title_id FROM company_mart.dim_job_title)
+
+UNION ALL
+
+SELECT
+    'referential integrity check between `bridge_company_location` and `dim_company`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.bridge_company_location
+WHERE
+    company_id NOT IN (SELECT company_id FROM company_mart.dim_company)
+
+UNION ALL
+
+SELECT
+    'referential integrity check between `bridge_company_location` and `dim_location`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.bridge_company_location
+WHERE
+    location_id NOT IN (SELECT location_id FROM company_mart.dim_location)
+    
+UNION ALL
+
+SELECT
+    'referential integrity check between `fact_company_hiring_monthly` and `dim_company`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.fact_company_hiring_monthly
+WHERE
+    company_id NOT IN (SELECT company_id FROM company_mart.dim_company)
+
+UNION ALL
+
+SELECT
+    'referential integrity check between `fact_company_hiring_monthly` and `dim_job_title_short`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.fact_company_hiring_monthly
+WHERE
+    job_title_short_id NOT IN (SELECT job_title_short_id FROM company_mart.dim_job_title_short)
+
+UNION ALL
+
+SELECT
+    'referential integrity check between `fact_company_hiring_monthly` and `dim_date_month`' AS info_message,
+    COUNT(*) AS orphaned_records_count
+FROM
+    company_mart.fact_company_hiring_monthly
+WHERE
+    month_start_date NOT IN (SELECT month_start_date FROM company_mart.dim_date_month);
+
+
+-- sample data
+SELECT '=== dim_job_title_short ===' AS table_name;
+SELECT * FROM company_mart.dim_job_title_short LIMIT 5;
+
+SELECT '=== dim_job_title ===' AS table_name;
+SELECT * FROM company_mart.dim_job_title LIMIT 5;
+
+SELECT '=== dim_company ===' AS table_name;
+SELECT * FROM company_mart.dim_company LIMIT 5;
+
+SELECT '=== dim_location ===' AS table_name;
+SELECT * FROM company_mart.dim_location LIMIT 5;
+
+SELECT '=== dim_date_month ===' AS table_name;
+SELECT * FROM company_mart.dim_date_month LIMIT 5;
+
+SELECT '=== bridge_job_title ===' AS table_name;
+SELECT * FROM company_mart.bridge_job_title LIMIT 5;
+
+SELECT '=== bridge_company_location ===' AS table_name;
+SELECT * FROM company_mart.bridge_company_location LIMIT 5;
+
+SELECT '=== fact_company_hiring_monthly ===' AS table_name;
+SELECT * FROM company_mart.fact_company_hiring_monthly LIMIT 5;
+
+SELECT '=== company_hiring_fact_sample ===' AS info_message;
+SELECT
+    company_mart.fact_company_hiring_monthly.company_id,
+    company_mart.dim_company.company_name,
+    company_mart.fact_company_hiring_monthly.job_title_short_id,
+    company_mart.dim_job_title_short.job_title_short,
+    company_mart.fact_company_hiring_monthly.job_country,
+    company_mart.fact_company_hiring_monthly.month_start_date,
+    company_mart.dim_date_month.year,
+    company_mart.dim_date_month.month,
+    company_mart.fact_company_hiring_monthly.median_salary_year
+FROM
+    company_mart.fact_company_hiring_monthly
+INNER JOIN
+    company_mart.dim_company
+ON
+    company_mart.fact_company_hiring_monthly.company_id = company_mart.dim_company.company_id
+INNER JOIN
+    company_mart.dim_job_title_short
+ON
+    company_mart.fact_company_hiring_monthly.job_title_short_id = company_mart.dim_job_title_short.job_title_short_id
+INNER JOIN
+    company_mart.dim_date_month
+ON
+    company_mart.fact_company_hiring_monthly.month_start_date = company_mart.dim_date_month.month_start_date
+ORDER BY
+    company_mart.fact_company_hiring_monthly.postings_count DESC,
+    company_mart.fact_company_hiring_monthly.median_salary_year DESC
+LIMIT 25;
