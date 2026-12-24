@@ -165,6 +165,6 @@ SELECT * FROM skills_mart.dim_skills LIMIT 5;
 
 SELECT 'dim_date_month' AS table_name;
 SELECT * FROM skills_mart.dim_date_month LIMIT 5;
-
+ 
 SELECT 'fact_skill_demand_monthly' AS table_name;
 SELECT * FROM skills_mart.fact_skill_demand_monthly LIMIT 5;
