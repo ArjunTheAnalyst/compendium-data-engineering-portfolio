@@ -14,3 +14,9 @@
 
 -- 05_create_company_mart
 .read 05_create_company_mart.sql
+
+-- 06_create_priority_mart
+.read 06_create_priority_mart.sql
+
+-- 07_update_priority_mart
+.read 07_update_priority_mart.sql
