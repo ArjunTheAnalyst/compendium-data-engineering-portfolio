@@ -55,4 +55,4 @@ CREATE TABLE skills_job_dim (
 
 -- verify
 SELECT '=== tables ===' AS table_name;
-SHOW TABLES; 
+SHOW TABLES;
