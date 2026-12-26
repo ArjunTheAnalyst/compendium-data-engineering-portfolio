@@ -32,4 +32,4 @@ FROM
 
 -- sample data
 SELECT '=== skills_dim ===' AS table_name;
-SELECT * FROM skills_dim LIMIT 5; 
+SELECT * FROM skills_dim LIMIT 5;

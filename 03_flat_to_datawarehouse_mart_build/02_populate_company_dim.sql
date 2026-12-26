@@ -33,4 +33,4 @@ FROM
 
 -- sample data
 SELECT '=== company_dim ===' AS table_name;
-SELECT * FROM company_dim LIMIT 5;
+SELECT * FROM company_dim LIMIT 5; 
