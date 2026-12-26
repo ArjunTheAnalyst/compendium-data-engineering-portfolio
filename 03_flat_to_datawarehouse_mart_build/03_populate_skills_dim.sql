@@ -19,7 +19,9 @@ SELECT
     ROW_NUMBER() OVER(ORDER BY skills) AS skill_id,
     skills
 FROM
-    distinct_skills;
+    distinct_skills
+WHERE
+    skills IS NOT NULL;
 
 
 -- verify row counts
