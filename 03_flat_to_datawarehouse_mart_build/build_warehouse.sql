@@ -14,3 +14,6 @@
 
 -- 04_job_postings_fact
 .read 04_populate_job_postings_fact.sql
+
+-- 05_populate_skills_job_dim
+.read 05_populate_skills_job_dim.sql 
