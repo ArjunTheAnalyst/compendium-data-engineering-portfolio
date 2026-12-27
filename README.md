@@ -75,4 +75,4 @@ mv excel1.xlsx excel3.xlsx
 ## Rule of Thumb: `not_null` tests
 - Use `not_null` when a column is used to derive values.
 - Primary key columns in the original table are already guaranteed non-null, so `not_null` is redundant there.
-- For composite primary keys (grain definitions), if any column was not already declared `NOT NULL` in the source, it should be given a `not_null` test.
+- For composite primary keys (grain definitions), if any column was not already declared `NOT NULL` in the source, it should be given a `not_null` test. 
